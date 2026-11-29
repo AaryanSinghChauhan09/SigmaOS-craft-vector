@@ -6,8 +6,20 @@ Part of [SigmaOS](https://github.com/AaryanSinghChauhan09/Sigma).
 
 ## Usage
 ```bash
-sigmaos-craft-vector --help
+sigmaos-craft-vector list        # candidate applications and install status
+sigmaos-craft-vector status      # detection status
+sigmaos-craft-vector launch      # launch first available app
+sigmaos-craft-vector launch APP  # launch a specific app (args after --)
 ```
+
+## Commands
+
+| Command | Description |
+|---|---|
+| `list` | List candidate backing applications and which are installed |
+| `status` | Show detection status (exit 1 if none found) |
+| `launch [app]` | Launch the first available app, or a named one; extra args after `--` are passed through |
+
 
 ## License
 GPL-3.0-or-later
