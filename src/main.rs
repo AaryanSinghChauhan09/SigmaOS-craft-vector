@@ -10,10 +10,13 @@ use std::env;
 use std::path::PathBuf;
 use std::process::{exit, Command};
 
-const CANDIDATES: &[&str] = &["inkscape","pencil2d","librecad"];
+const CANDIDATES: &[&str] = &["inkscape", "pencil2d", "librecad"];
 
 #[derive(Parser)]
-#[command(name = "sigmaos-craft-vector", about = "Craft vector graphics for SigmaOS")]
+#[command(
+    name = "sigmaos-craft-vector",
+    about = "Craft vector graphics for SigmaOS"
+)]
 struct Cli {
     #[command(subcommand)]
     cmd: Commands,
@@ -60,7 +63,10 @@ fn main() {
         Commands::Status => match pick(None) {
             Some(p) => println!("sigmaos-craft-vector: ready — using {}", p.display()),
             None => {
-                eprintln!("sigmaos-craft-vector: no backing application found; install one of: {}", CANDIDATES.join(", "));
+                eprintln!(
+                    "sigmaos-craft-vector: no backing application found; install one of: {}",
+                    CANDIDATES.join(", ")
+                );
                 exit(1);
             }
         },
@@ -70,7 +76,10 @@ fn main() {
                 Some(p) => match Command::new(&p).args(&args).status() {
                     Ok(s) => exit(s.code().unwrap_or(1)),
                     Err(e) => {
-                        eprintln!("sigmaos-craft-vector: failed to launch {}: {e}", p.display());
+                        eprintln!(
+                            "sigmaos-craft-vector: failed to launch {}: {e}",
+                            p.display()
+                        );
                         exit(1);
                     }
                 },
