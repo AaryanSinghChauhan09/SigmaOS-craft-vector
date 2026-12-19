@@ -1,6 +1,6 @@
 ---
 name: sigmaos-craft-vector-maintenance
-description: Maintain SigmaOS-craft-vector (system): Craft SVG and Bezier vector studio for SigmaOS
+description: "Maintain SigmaOS-craft-vector (system): Craft SVG and Bezier vector studio for SigmaOS"
 ---
 
 # SigmaOS-craft-vector Maintenance & Parity Skill
