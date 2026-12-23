@@ -3,6 +3,7 @@ name = "SigmaOS-craft-vector"
 version = "0.1.0"
 category = "craft"
 description = "Craft SVG and Bezier vector studio for SigmaOS"
+language = "rust"
 license = "GPL-3.0-or-later"
 
 [consolidation]
